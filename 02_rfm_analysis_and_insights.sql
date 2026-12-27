@@ -141,38 +141,3 @@ JOIN Customer_RFM.vw_customer_segmentation v
 WHERE v.Customer_Segment IN ('Champions', 'Regular Customers')
 GROUP BY v.Customer_Segment;
 
--- 6.5) วิเคราะห์เดือนที่ดึงลูกค้าใหม่ได้มากที่สุด (Customer Acquisition by Month)
--- คำถาม: ลูกค้าแต่ละคนซื้อสินค้าครั้งแรกในเดือนไหน และเดือนไหนดึงลูกค้ารายใหม่เข้ามาได้มากที่สุด?
--- การนำไปใช้: วางแผนจัดสรรงบการตลาด (ยิงแอด) และเตรียมสต็อกให้สอดคล้องกับเดือนที่ดึงลูกค้าใหม่ได้เยอะ
--- ข้อควรระวัง: ข้อมูลครอบคลุมปี 2025 ปีเดียว (1 ม.ค. - 31 ธ.ค.) จึงเปรียบเทียบเดือนในปีนี้ได้
---             แต่ยืนยันฤดูกาลไม่ได้ เพราะไม่มีปีก่อนมาเทียบ
---             เดือน ม.ค. อาจสูงเกินจริง เพราะลูกค้าเก่าที่ซื้อก่อนปี 2025 ถูกนับเป็น "ซื้อครั้งแรก"
---             และเนื่องจากฐานลูกค้ามีจำกัด จำนวนผู้ซื้อครั้งแรกจึงมีแนวโน้มลดลงตามเวลาโดยธรรมชาติ
-WITH first_buy AS (
-    SELECT customer_id, MIN(order_date) AS first_date
-    FROM Customer_RFM.Customer_Clean
-    GROUP BY customer_id
-),
-monthly AS (
-    SELECT DATE_FORMAT(first_date, '%Y-%m') AS Acquisition_Month,
-           COUNT(*) AS First_Time_Buyers
-    FROM first_buy
-    -- WHERE first_date >= '2025-02-01'   -- เปิดบรรทัดนี้ถ้าต้องการตัดเดือน ม.ค. ออก
-    GROUP BY DATE_FORMAT(first_date, '%Y-%m')
-)
-SELECT Acquisition_Month,
-       First_Time_Buyers,
-       ROUND(100 * First_Time_Buyers / SUM(First_Time_Buyers) OVER (), 1) AS Pct_of_All,
-       ROUND(100 * SUM(First_Time_Buyers) OVER (ORDER BY Acquisition_Month)
-             / SUM(First_Time_Buyers) OVER (), 1) AS Cumulative_Pct
-FROM monthly
-ORDER BY Acquisition_Month;
-
-SELECT Customer_Segment,
-       COUNT(*) AS Total_Customers,
-       ROUND(100 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS Customer_Pct,
-       SUM(Monetary) AS Total_Revenue,
-       ROUND(100 * SUM(Monetary) / SUM(SUM(Monetary)) OVER (), 1) AS Revenue_Pct
-FROM Customer_RFM.vw_customer_segmentation
-GROUP BY Customer_Segment
-ORDER BY Total_Customers DESC;
