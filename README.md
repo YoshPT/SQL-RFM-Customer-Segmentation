@@ -64,7 +64,7 @@ The dataset used in this project is publicly available on Kaggle. It contains tr
 ```
 01_schema_and_setup.sql               →  Data cleaning & preprocessing
 02_rfm_analysis_and_insights.sql      →  RFM modeling & insights
-RFM_Customer_Segmentation.twbx        →  Tableau dashboard
+RFM_Customer_Segmentation.twb        →  Tableau dashboard
 RFM_Customer_Segmentation.png         →  Dashboard preview image
 ```
 
@@ -176,7 +176,7 @@ Segmentation then answers four business questions:
 3. **Import the data:** import `raw_rfm_sales_transactions_(V2).csv` into `Customer_DB` and confirm 2,000 rows.
 4. **Build the clean table:** run the rest of `01_schema_and_setup.sql` to build `Customer_Clean` and validate it. The raw table is never modified.
 5. **Run the analysis:** run `02_rfm_analysis_and_insights.sql` to build the RFM view and see the business insights.
-6. **View the dashboard:** open `RFM_Customer_Segmentation.twbx` in Tableau Public or Tableau Desktop, or see the [live version](https://public.tableau.com/views/RFMCustomerSegmentation_17952664681280/RFMCustomerSegmentation). To rebuild it, export the `vw_customer_segmentation` view to `rfm_segments.csv` and connect Tableau to that file.
+6. **View the dashboard:** open `RFM_Customer_Segmentation.twb` in Tableau Public or Tableau Desktop (if Tableau asks for the data file, select `rfm_segments.csv`), or see the [live version](https://public.tableau.com/views/RFMCustomerSegmentation_17952664681280/RFMCustomerSegmentation). To rebuild it, export the `vw_customer_segmentation` view to `rfm_segments.csv` and connect Tableau to that file.
 
 ---
 *Created by Poomrat Thanapasee | Connect with me on [LinkedIn](https://www.linkedin.com/in/poomrat-thanapasee-6a99443b3/)*
