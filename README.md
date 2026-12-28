@@ -146,7 +146,7 @@ Segmentation then answers four business questions:
 | # | Question | Finding | Recommended Action |
 |---|----------|---------|--------------------|
 | 1 | Who should sales contact first? | 60 At Risk customers (7.4%) hold 4.69B (7.8% of revenue), and the top 3 accounts make up ~54% of that amount | Start personal outreach with Customer-180, Customer-074, and Customer-663 |
-| 2 | What do Champions buy? | Electronics drives 68.2% of Champions' revenue, while Office Supplies is 20.1% of their orders but only 2.1% of revenue | Test Office Supplies as an add-on bundle |
+| 2 | What do Champions buy? | Electronics drives 68.2% of Champions' revenue and Furniture 29.7%, while Office Supplies is 20.1% of their orders but only 2.1% of revenue | Test Office Supplies as an add-on bundle |
 | 3 | Where do more customers stop returning? | The Lost / Hibernating share is higher in Taunggyi (40.3%, 50 of 124), Naypyitaw (39.7%, 60 of 151), and Bago (37.4%, 49 of 131) than in Mandalay (26.8%, 53 of 198) and Yangon (25.5%, 53 of 208) | Investigate why. This is a pattern to check, not a proven cause |
 | 4 | Do Champions spend more per order? | Champions' average order value is ~4.1x that of Regular customers (51.1M vs. 12.4M) | Test bundles and upsells on Regular customers, and reward Champions with perks rather than blanket discounts |
 
